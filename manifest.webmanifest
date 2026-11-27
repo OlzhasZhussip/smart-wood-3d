@@ -1,0 +1,24 @@
+{
+  "name": "Smart Wood 3D — просмотр моделей Базиса",
+  "short_name": "Smart Wood 3D",
+  "description": "Просмотр файлов Базис-Мебельщика (.b3d) на телефоне",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#1d1f22",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ],
+  "share_target": {
+    "action": "./share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {"files": [{"name": "file", "accept": ["*/*", ".b3d", "application/octet-stream"]}]}
+  },
+  "file_handlers": [
+    {"action": "./", "accept": {"application/octet-stream": [".b3d"]}}
+  ]
+}
