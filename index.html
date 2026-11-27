@@ -72,7 +72,8 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
     <p>Откройте файл .b3d из WhatsApp, Загрузок или Google Диска. Модель можно крутить пальцем, приближать двумя пальцами и нажимать на детали.</p>
     <label class="btn" for="file">Открыть файл .b3d</label>
     <button id="inst" class="hidden" style="margin-top:12px">Установить на телефон</button>
-    <small>В WhatsApp: удерживайте файл → «Поделиться» → Smart Wood 3D.<br>Файл читается прямо на телефоне и никуда не отправляется.<br>WhatsApp хранит файлы в папке Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents.</small>
+    <small id="hintA">В WhatsApp: удерживайте файл → «Поделиться» → Smart Wood 3D.<br>Файл читается прямо на телефоне и никуда не отправляется.</small>
+    <small id="hintI" class="hidden">iPhone: в WhatsApp откройте файл → «Поделиться» → «Сохранить в Файлы», затем здесь «Открыть файл .b3d».<br>Чтобы была иконка: Safari → «Поделиться» → «На экран „Домой“».<br>Файл читается прямо на телефоне и никуда не отправляется.</small>
     <div class="err" id="err"></div>
   </div>
 </div>
@@ -345,6 +346,7 @@ document.addEventListener('dragover',e=>{e.preventDefault();document.body.classL
 document.addEventListener('dragleave',()=>document.body.classList.remove('drop'));
 document.addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drop');const f=e.dataTransfer.files[0];if(f)openFile(f)});
 window.__open=openFile;
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){$('hintA').classList.add('hidden');$('hintI').classList.remove('hidden')}
 // приём файла из «Поделиться» и с компьютера (открыть с помощью)
 if(location.search.includes('shared=1')&&'caches' in window){caches.open('sw3d-shared').then(async c=>{const r=await c.match('shared-file');if(!r)return;
   const name=decodeURIComponent(r.headers.get('x-name')||'model.b3d');const b=await r.blob();await c.delete('shared-file');history.replaceState(null,'','./');openFile(new File([b],name))})}
